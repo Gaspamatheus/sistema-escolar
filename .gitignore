@@ -1,0 +1,23 @@
+# Dependências e builds
+node_modules/
+dist/
+target/
+
+# Arquivos enviados pelos usuários em tempo de execução
+uploads/
+
+# IDE
+.idea/
+*.iml
+.vscode/
+
+# Variáveis de ambiente e configurações locais
+.env
+.env.*
+!.env.example
+application-local.yml
+
+# Sistema e logs
+Thumbs.db
+.DS_Store
+*.log

@@ -1,0 +1,63 @@
+server:
+  port: ${SERVER_PORT:8080}
+  error:
+    include-message: never
+    include-stacktrace: never
+
+spring:
+  application:
+    name: sistema-escolar
+  datasource:
+    # createDatabaseIfNotExist: o banco "sistema_escolar" é criado automaticamente na primeira execução.
+    url: ${DB_URL:jdbc:mysql://localhost:3306/sistema_escolar?createDatabaseIfNotExist=true&useSSL=false&allowPublicKeyRetrieval=true&characterEncoding=UTF-8}
+    username: ${DB_USERNAME:root}
+    password: ${DB_PASSWORD:root}
+  sql:
+    init:
+      # Cria as tabelas (CREATE TABLE IF NOT EXISTS) antes da validação do Hibernate. Seguro para reexecutar.
+      mode: always
+      schema-locations: classpath:db/schema.sql
+      continue-on-error: false
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: validate
+    properties:
+      hibernate:
+        format_sql: false
+        jdbc:
+          batch_size: 30
+  servlet:
+    multipart:
+      max-file-size: 10MB
+      max-request-size: 60MB
+  jackson:
+    default-property-inclusion: always
+    serialization:
+      write-dates-as-timestamps: false
+
+app:
+  timezone: ${APP_TIMEZONE:America/Sao_Paulo}
+  jwt:
+    # Chave HMAC em Base64 (mínimo 256 bits). Em produção, defina a variável JWT_SECRET.
+    secret: ${JWT_SECRET:c2lzdGVtYS1lc2NvbGFyLWNoYXZlLWRlLWRlc2Vudm9sdmltZW50by10cm9xdWUtZW0tcHJvZHVjYW8tMjAyNg==}
+    expiracao-minutos: ${JWT_EXPIRACAO_MINUTOS:480}
+  upload:
+    # Diretório (fora da pasta pública) onde os arquivos enviados são armazenados.
+    diretorio: ${UPLOAD_DIR:./uploads}
+    tamanho-maximo-bytes: 10485760
+  cors:
+    origens-permitidas: ${CORS_ORIGENS:http://localhost:5173,http://127.0.0.1:5173}
+  admin:
+    # Criado automaticamente apenas quando ainda não existe nenhum administrador.
+    login: ${ADMIN_LOGIN:admin}
+    senha-inicial: ${ADMIN_SENHA_INICIAL:Admin@123}
+    nome: Administrador do Sistema
+  prazos:
+    # Intervalo (ms) da verificação automática de relatórios atrasados.
+    intervalo-verificacao-ms: ${PRAZOS_INTERVALO_MS:300000}
+
+logging:
+  level:
+    root: INFO
+    br.com.sistemaescolar: INFO
